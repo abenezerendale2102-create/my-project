@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abenezer Endale Nigussie | Quantum gravity</title>
+<meta name="description" content="Physics student at AIMS Cameroon exploring quantum gravity, loop quantum gravity and teleparallel gravity. Interactive demos, notes and projects.">
+<meta property="og:title" content="Abenezer Endale Nigussie | Quantum gravity">
+<meta property="og:description" content="Physics student at AIMS Cameroon exploring quantum gravity. Interactive demos, notes and projects.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="photo.jpg">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%237dd3c8' stroke-width='4'/%3E%3Cpath d='M12 24 Q32 44 52 24' fill='none' stroke='%23f2b45a' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1020;--bg2:#121a30;--card:#151e38;--ink:#eaeefb;--mute:#9aa6c7;--line:#26325a;--acc:#7dd3c8;--acc2:#f2b45a;--glow:rgba(125,211,200,.18)}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fb;--bg2:#eceff8;--card:#fff;--ink:#141a2e;--mute:#566087;--line:#d9ddee;--acc:#146b66;--acc2:#b86a0a;--glow:rgba(20,107,102,.12)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.2;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:58px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:Georgia,serif;font-weight:500;margin-right:auto;font-size:18px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;transition:color .2s}
+nav a:hover,nav a.on{color:var(--acc)}
+</style>
+<nav><div class="wrap"><b>A. E. Nigussie</b><a href="#about">About</a><a href="#geometry">Spin networks</a><a href="#research">Research</a><a href="#gravity">Curvature</a><a href="#ideas">Ideas</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{position:relative;padding:84px 0 72px;overflow:hidden;border-bottom:1px solid var(--line)}
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 200px;gap:40px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--acc);padding:4px 14px;border-radius:99px;font-size:14px;margin-bottom:20px;background:var(--glow)}
+.hero h1{font-size:clamp(36px,6.4vw,62px);margin-bottom:16px}
+.hero h1 span{color:var(--acc)}
+.hero p{font-size:19px;color:var(--mute);max-width:560px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;text-decoration:none;font-size:15px;border:1px solid var(--acc);color:var(--acc);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--glow)}
+.btn.fill{background:var(--acc);color:var(--bg)}
+.btn.fill:hover{background:var(--acc)}
+.avatar{width:200px;height:200px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 60px var(--glow);position:relative;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center;font:500 64px Georgia,serif;color:var(--acc)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px){.hero .wrap{grid-template-columns:1fr}.avatar{width:130px;height:130px;font-size:44px;order:-1}}
+</style>
+<header class="hero">
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<span class="tag">AIMS Cameroon Research Centre, Limbe</span>
+<h1>Where gravity meets the <span>quantum</span></h1>
+<p>I am Abenezer Endale Nigussie, a physics student studying quantum gravity, with a love for the formal, mathematical side of the subject.</p>
+<div class="btns"><a class="btn fill" href="#geometry">Try the spin network demo</a><a class="btn" href="#research">My research interests</a></div>
+</div>
+<div class="avatar" role="img" aria-label="Portrait of Abenezer Endale Nigussie">AN<img src="photo.jpg" alt="" onerror="this.remove()"></div>
+</div>
+</header>
+
+<style>
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.eyebrow{color:var(--acc2);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+section h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}
+section p{margin:0 0 14px;color:var(--mute);max-width:700px}
+section p b{color:var(--ink);font-weight:500}
+</style>
+<style>
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;padding:28px 0 0}
+.glance div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.glance small{display:block;color:var(--acc2);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.glance span{font-family:Georgia,serif;font-size:18px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:50}
+</style>
+<div id="bar"></div>
+<div class="wrap"><div class="glance rv">
+<div><small>Studying at</small><span>AIMS Cameroon</span></div>
+<div><small>Degree</small><span>BSc Applied Physics</span></div>
+<div><small>Focus</small><span>Quantum gravity</span></div>
+<div><small>Next step</small><span>Master's, then PhD</span></div>
+</div></div>
+<section id="about"><div class="wrap rv">
+<div class="eyebrow">About</div>
+<h2>A student of the deep structure of spacetime</h2>
+<p>I study physics at the <b>African Institute for Mathematical Sciences (AIMS) Cameroon</b> in Limbe, after a BSc in Applied Physics at Adama Science and Technology University in Ethiopia.</p>
+<p>My main interest is <b>quantum gravity</b>: how the geometry of spacetime and the rules of quantum theory fit together. I focus on <b>loop quantum gravity</b> and <b>teleparallel gravity</b>, and I like to write everything up as careful notes. I plan to continue with a further master's degree and then a PhD.</p>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(260px,440px) 1fr;gap:36px;align-items:center;margin-top:28px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.stage svg,.stage canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.panel h3{font-size:20px;margin-bottom:10px}
+.read{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+.read div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--mute)}
+.read b{color:var(--acc);font-variant-numeric:tabular-nums;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media (max-width:760px){.demo{grid-template-columns:1fr}}
+</style>
+<section id="geometry" class="alt"><div class="wrap rv">
+<div class="eyebrow">Interactive</div>
+<h2>Space made of tiny pieces</h2>
+<p>In loop quantum gravity, space is not smooth at the smallest scale. It is a network of lines, called a spin network, and each line carries a number j, its spin, which sets how much area it adds. Change the spin of the three lines that cross the dashed surface and watch the area grow in steps, never smoothly.</p>
+<div class="demo">
+<div class="stage"><svg id="net" viewBox="0 0 460 340" role="img" aria-label="A spin network with three lines crossing a dashed surface">
+<rect x="226" y="10" width="8" height="320" fill="var(--glow)"/>
+<line x1="230" y1="10" x2="230" y2="330" stroke="var(--acc2)" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="238" y="26" fill="var(--mute)" font-size="13">Surface</text>
+<g id="edges"></g><g id="punct"></g><g id="nodes"></g>
+</svg></div>
+<div class="panel">
+<h3>Area of the surface</h3>
+<div class="read" id="steps"></div>
+<div class="read">
+<div>Lines crossing the surface<b>3</b></div>
+<div>Area in Planck units<b id="aRead">0</b></div>
+<div>Smallest possible area<b>5.2</b></div>
+</div>
+<p class="note">A schematic. The area rule is A = 8πγ ℓ<sub>P</sub>² Σ √(j(j+1)), where ℓ<sub>P</sub> is the Planck length and γ is the Barbero-Immirzi parameter, set here to about 0.24 for illustration. Whether nature really works this way is still an open question.</p>
+</div></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.card svg{width:56px;height:56px;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{font-size:15px;margin:0;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;color:var(--acc2);border:1px solid var(--line);border-radius:99px;padding:1px 10px;margin-bottom:10px}
+</style>
+<section id="research"><div class="wrap rv">
+<div class="eyebrow">Research interests</div>
+<h2>Where my interests lie</h2>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="2.5" aria-hidden="true"><circle cx="14" cy="14" r="5"/><circle cx="50" cy="16" r="5"/><circle cx="32" cy="34" r="5"/><circle cx="16" cy="52" r="5"/><circle cx="50" cy="50" r="5"/><path d="M18 17 L28 31M46 19 L36 31M28 37 L19 49M36 37 L46 47" stroke="var(--acc2)"/></svg><span class="badge">Essay topic</span><h3>Loop quantum gravity</h3><p>Space built from networks of quantum geometry, and how an exact quantum description of area and volume can arise.</p></div>
+<div class="card"><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="2.5" aria-hidden="true"><path d="M6 20 H58M6 32 H58M6 44 H58" /><path d="M20 8 V56M32 8 V56M44 8 V56" stroke="var(--acc2)"/></svg><span class="badge">Review project</span><h3>Teleparallel gravity</h3><p>Gravity described by torsion instead of curvature, and the f(T, B) extensions with their field equations and cosmology.</p></div>
+<div class="card"><svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="32" r="16"/><circle cx="40" cy="32" r="16" stroke="var(--acc2)"/></svg><span class="badge">Self-study and seminar</span><h3>Mathematical structures</h3><p>Symmetry groups and Hopf algebras, and the ideas shared by relativity, quantum mechanics and quantum gravity.</p></div>
+</div>
+</div></section>
+
+<style>
+.slide{width:100%;accent-color:var(--acc2);margin:6px 0 2px}
+.lab{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+</style>
+<section id="gravity" class="alt"><div class="wrap rv">
+<div class="eyebrow">Interactive</div>
+<h2>Matter tells space how to curve</h2>
+<p>This is a flat sketch of the main idea of general relativity: mass bends the grid of space around it, and light follows the bent lines. Move your mouse or finger over the picture to move the mass, and use the slider to change how heavy it is.</p>
+<div class="demo">
+<div class="stage"><canvas id="warp" width="640" height="480" role="img" aria-label="A grid of lines bending around a movable mass"></canvas></div>
+<div class="panel">
+<h3>Bending the grid</h3>
+<div class="lab"><span>Light mass</span><span>Heavy mass</span></div>
+<input class="slide" id="mass" type="range" min="0" max="100" value="55" aria-label="Mass">
+<div class="read"><div>Mass setting<b id="mRead">55</b></div></div>
+<p class="note">A schematic picture, not a solution of Einstein's equations. In quantum gravity the open question is what this grid is made of at the smallest scales.</p>
+</div></div>
+</div></section>
+
+<style>
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:12px 0;max-width:760px}
+details[open]{border-color:var(--acc)}
+summary{cursor:pointer;font-family:Georgia,serif;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:12px 0 0;font-size:16px}
+</style>
+<section id="ideas"><div class="wrap rv">
+<div class="eyebrow">Ideas I am exploring</div>
+<h2>Shared structure across approaches</h2>
+<p>A question I enjoy: which mathematical ideas show up again and again in general relativity, quantum mechanics and the different approaches to quantum gravity? Tap an idea to open it. I am still learning, so these are questions as much as answers.</p>
+<details><summary>Diffeomorphism invariance</summary><p>In general relativity the physics does not depend on the coordinates we choose. In a quantum theory this becomes a set of constraints on the states, and it leads to the famous problem of time.</p></details>
+<details><summary>SU(2) and the Lorentz group</summary><p>The rotation group SU(2) builds the spin networks of loop quantum gravity, while the Lorentz group SL(2, C) describes boosts. Comparing a compact group with a non-compact one explains a lot about why the two approaches look so different.</p></details>
+<details><summary>Why space may come in pieces</summary><p>In loop quantum gravity, area and volume can only take certain steps, like the rungs of a ladder. The demo above shows the area rule. Experiments cannot yet tell us whether nature really works this way.</p></details>
+<details><summary>Algebra behind the physics</summary><p>Hopf algebras describe the symmetries of quantum systems and appear in the study of quantum groups. I am building up to them through algebras, coalgebras and bialgebras.</p></details>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{padding:0 0 22px 24px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl b{font-weight:500}
+.tl span{display:block;color:var(--mute);font-size:15px}
+</style>
+<section id="education" class="alt"><div class="wrap rv">
+<div class="eyebrow">Education</div>
+<h2>Where I have studied</h2>
+<ul class="tl">
+<li><b>Quantum Science stream, AIMS Cameroon</b><span>Research Centre, Limbe, Cameroon. Courses include quantum mechanics, advanced quantum mechanics, partial differential equations, probability and statistics, and scientific computing with SageMath.</span></li>
+<li><b>BSc in Applied Physics</b><span>Adama Science and Technology University, Ethiopia</span></li>
+</ul>
+</div></section>
+
+<section id="projects"><div class="wrap rv">
+<div class="eyebrow">Projects and notes</div>
+<h2>What I am working on</h2>
+<div class="grid">
+<div class="card"><h3>f(T, B) gravity review</h3><p>Teleparallel gravity with a boundary term: field equations, symmetries and cosmology on a flat universe.</p></div>
+<div class="card"><h3>Hopf algebra notes</h3><p>Long lecture-style notes on algebras, coalgebras and bialgebras, with links to physics.</p></div>
+<div class="card"><h3>Seminar on common structures</h3><p>A talk on mathematical structures and symmetries shared by relativity, quantum mechanics and quantum gravity.</p></div>
+<div class="card"><h3>Loop quantum gravity essay</h3><p>My AIMS essay, studying how quantum geometry gives discrete area and volume.</p></div>
+</div>
+</div></section>
+
+<style>
+.cta{text-align:center;padding:84px 0}
+.cta p{margin:0 auto 26px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<section id="contact" class="alt cta"><div class="wrap rv">
+<div class="eyebrow">Contact</div>
+<h2>Let us talk physics</h2>
+<p>I enjoy conversations about quantum gravity and mathematical physics. The best way to reach me is through GitHub.</p>
+<a class="btn fill" href="https://github.com/abenezerendale2102-create">Visit my GitHub</a>
+</div></section>
+<footer>Abenezer Endale Nigussie. AIMS Cameroon Research Centre, Limbe.</footer>
+
+<script>
+document.documentElement.classList.add('js');
+addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var links=[].slice.call(document.querySelectorAll('nav a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(function(s){if(s)so.observe(s)});
+})();
+
+(function(){
+var c=document.getElementById('stars'),x=c.getContext('2d'),W,H,st=[];
+function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+st=[];for(var i=0;i<Math.round(W*H/5500);i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,s:Math.random()*.25+.05,p:Math.random()*6.3})}
+function col(){return getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#7dd3c8'}
+function draw(t){x.clearRect(0,0,W,H);x.fillStyle=col();
+st.forEach(function(s){var a=.25+.45*Math.sin(t/900*s.s*4+s.p)**2;x.globalAlpha=a;x.beginPath();x.arc(s.x,(s.y+(rm?0:t*s.s/40))%H,s.r,0,6.283);x.fill()});
+x.globalAlpha=1;if(!rm)requestAnimationFrame(draw)}
+size();addEventListener('resize',function(){size();if(rm)draw(0)});requestAnimationFrame(draw);
+})();
+
+(function(){
+var NS='http://www.w3.org/2000/svg',N={L1:[70,70],L2:[60,190],L3:[100,285],L4:[150,150],R1:[390,60],R2:[400,170],R3:[380,285],R4:[310,120]};
+var E=[['L1','L4',-1],['L2','L4',-1],['L3','L4',-1],['L1','L2',-1],['R1','R4',-1],['R2','R4',-1],['R3','R4',-1],['R1','R2',-1],['L4','R4',0],['L2','R2',1],['L3','R3',2]];
+var J=[1,2,1],X=230,G=0.2375,eg=document.getElementById('edges'),pg=document.getElementById('punct'),ng=document.getElementById('nodes'),steps=document.getElementById('steps');
+function mk(t,at,par){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
+var el=E.map(function(e){return mk('line',{stroke:e[2]<0?'var(--acc)':'var(--acc2)','stroke-linecap':'round',opacity:e[2]<0?.55:1},eg)});
+var pl=[0,1,2].map(function(){return mk('circle',{r:5,fill:'var(--acc2)',stroke:'var(--bg)','stroke-width':2},pg)});
+var nl={};Object.keys(N).forEach(function(k){nl[k]=mk('circle',{r:8,fill:'var(--bg)',stroke:'var(--acc)','stroke-width':2.5},ng)});
+function lab(v){return v%2?(v+'/2'):String(v/2)}
+function area(){var t=0;J.forEach(function(v){var j=v/2;t+=Math.sqrt(j*(j+1))});return 8*Math.PI*G*t}
+steps.innerHTML=[0,1,2].map(function(i){return '<div>Line '+(i+1)+': spin j = <b id="j'+i+'"></b><span><button class="chip" data-i="'+i+'" data-d="-1" aria-label="Decrease spin of line '+(i+1)+'">\u2212</button> <button class="chip" data-i="'+i+'" data-d="1" aria-label="Increase spin of line '+(i+1)+'">+</button></span></div>'}).join('');
+function readout(){J.forEach(function(v,i){document.getElementById('j'+i).textContent=lab(v)});document.getElementById('aRead').textContent=area().toFixed(1)}
+steps.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;J[i]=Math.max(1,Math.min(8,J[i]+ +b.dataset.d));readout()});
+function frame(t){
+var P={};Object.keys(N).forEach(function(k,i){var o=rm?0:1;P[k]=[N[k][0]+o*4*Math.sin(t/1300+i*1.7),N[k][1]+o*4*Math.cos(t/1700+i*2.3)];nl[k].setAttribute('cx',P[k][0]);nl[k].setAttribute('cy',P[k][1])});
+E.forEach(function(e,i){var a=P[e[0]],b=P[e[1]];var l=el[i];l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]);l.setAttribute('stroke-width',e[2]<0?2:1.5+1.6*J[e[2]]/2*1.0+0.4*J[e[2]]);
+if(e[2]>=0){var u=(X-a[0])/(b[0]-a[0]);pl[e[2]].setAttribute('cx',X);pl[e[2]].setAttribute('cy',a[1]+u*(b[1]-a[1]))}});
+if(!rm)requestAnimationFrame(frame)}
+readout();requestAnimationFrame(frame);
+if(rm)steps.addEventListener('click',function(){frame(0)});
+})();
+
+(function(){
+var c=document.getElementById('warp'),x=c.getContext('2d'),W=c.width,H=c.height,mx=W/2,my=H/2,k=.55,tx=mx,ty=my;
+var sl=document.getElementById('mass'),rd=document.getElementById('mRead');
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function warp(px,py){var dx=px-mx,dy=py-my,r2=dx*dx+dy*dy,a=70,f=1-k*a*a/(r2+a*a);return[mx+dx*f,my+dy*f]}
+function line(pts,hot){x.beginPath();pts.forEach(function(p,i){var q=warp(p[0],p[1]);if(i)x.lineTo(q[0],q[1]);else x.moveTo(q[0],q[1])});x.strokeStyle=hot?col('--acc2'):col('--acc');x.globalAlpha=hot?.95:.45;x.lineWidth=hot?2.4:1.2;x.stroke()}
+function draw(){
+mx+=(tx-mx)*(rm?1:.12);my+=(ty-my)*(rm?1:.12);
+x.clearRect(0,0,W,H);var i,j,step=32,pts;
+for(i=0;i<=W;i+=step){pts=[];for(j=0;j<=H;j+=8)pts.push([i,j]);line(pts,false)}
+for(j=0;j<=H;j+=step){pts=[];for(i=0;i<=W;i+=8)pts.push([i,j]);line(pts,Math.abs(j-96)<1||Math.abs(j-384)<1)}
+x.globalAlpha=1;var g=x.createRadialGradient(mx,my,2,mx,my,16+k*26);g.addColorStop(0,col('--acc2'));g.addColorStop(1,'rgba(242,180,90,0)');
+x.fillStyle=g;x.beginPath();x.arc(mx,my,16+k*26,0,6.283);x.fill();
+if(!rm&&(Math.abs(tx-mx)>.3||Math.abs(ty-my)>.3))requestAnimationFrame(draw)}
+function set(v){k=v/100*.85;rd.textContent=v;draw()}
+sl.addEventListener('input',function(){set(+sl.value)});
+function mv(e){var r=c.getBoundingClientRect();tx=(e.clientX-r.left)*W/r.width;ty=(e.clientY-r.top)*H/r.height;requestAnimationFrame(draw)}
+c.addEventListener('pointermove',mv);c.addEventListener('pointerdown',mv);
+matchMedia('(prefers-color-scheme:light)').addEventListener('change',draw);
+set(55);
+})();
+</script>
+</body>
+</html>
